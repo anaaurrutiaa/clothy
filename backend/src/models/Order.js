@@ -2,6 +2,7 @@
 const mongoose = require('mongoose');
 
 const orderItemSchema = new mongoose.Schema({
+  name: { type: String, required: true },
   productId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Product',
@@ -28,6 +29,9 @@ const orderItemSchema = new mongoose.Schema({
 });
 
 const orderSchema = new mongoose.Schema({
+  checkoutKey: { type: String },
+  subtotal: { type: Number, min: 0, required: true },
+  shipping: { type: Number, min: 0, required: true },
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
@@ -70,4 +74,9 @@ const orderSchema = new mongoose.Schema({
   timestamps: true
 });
 
+// Partial index permits historic orders without an idempotency key.
+orderSchema.index({ userId: 1, checkoutKey: 1 }, {
+  unique: true, partialFilterExpression: { checkoutKey: { $type: 'string' } }
+});
 module.exports = mongoose.model('Order', orderSchema);
+
