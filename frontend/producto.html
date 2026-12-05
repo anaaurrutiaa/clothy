@@ -69,18 +69,11 @@
                         Selecciona tu talla
                     </label>
 
-                    <select id="talla" required>
-                        <option value="">
-                            Selecciona una talla
-                        </option>
-                        <option value="S">S</option>
-                        <option value="M">M</option>
-                        <option value="L">L</option>
-                        <option value="XL">XL</option>
-                    </select>
+                    <select id="talla" required></select>
 
                 </div>
 
+                <div class="detalle-campo"><label for="color">Color</label><select id="color"></select><p id="stock"></p></div>
                 <!-- CANTIDAD -->
                 <div class="detalle-campo">
 
@@ -97,7 +90,7 @@
                 </div>
 
                 <!-- AÑADIR AL CARRITO -->
-                <button id="agregar-carrito"
+                <button id="agregar-carrito" disabled
                         class="btn-carrito"
                         type="button">
 
