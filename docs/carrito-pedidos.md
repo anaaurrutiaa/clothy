@@ -42,7 +42,9 @@ Desde `backend`: `npm ci`, configurar `.env` a partir de `.env.template` y ejecu
 
 `npm test` ejecuta las reglas y, solo cuando existe `TEST_MONGODB_URI`, la integración HTTP/MongoDB. Para integración, usar una base desechable cuyo nombre termine en `_test` y que admita transacciones. Las pruebas crean sus propios usuarios, categoría y producto, y solo eliminan esos registros al finalizar. No se usa implícitamente `MONGODB_URI` para las pruebas.
 
-Verificación realizada en este entorno: **7 pruebas de reglas superadas**, ninguna fallida; comprobación sintáctica con `node --check` de todos los JavaScript. **La prueba HTTP/MongoDB queda omitida**, porque no se dispone aquí de `TEST_MONGODB_URI` ni de las dependencias instaladas. No afirmar funcionamiento en producción hasta ejecutar la integración y la comprobación manual en Render.
+Verificación local: **7 pruebas de reglas superadas**, ninguna fallida; comprobación sintáctica con `node --check` de todos los JavaScript. La prueba HTTP/MongoDB se omite únicamente en el equipo local cuando no existe `TEST_MONGODB_URI`.
+
+**Integración completa superada en GitHub Actions**, con Node 22, dependencias instaladas desde el lockfile y MongoDB 8 en un replica set desechable. Pasaron los pasos de revisión sintáctica y de pruebas de reglas e integración HTTP/MongoDB. Evidencia: [ejecución 47480619864](https://github.com/anaaurrutiaa/clothy/actions/runs/47480619864), commit `df81cac`. El flujo se guarda en `.github/workflows/commerce.yml`. Esto verifica el comportamiento con una base de prueba; la comprobación del despliegue concreto en Render sigue pendiente.
 
 Pruebas de integración preparadas: acceso sin sesión; cantidades inválidas; aislamiento de carritos; dos confirmaciones simultáneas con la misma clave; decremento único; ocultación de pedidos ajenos; rol de administrador; rollback cuando falta stock en el segundo artículo.
 
