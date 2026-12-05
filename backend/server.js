@@ -27,6 +27,8 @@ app.use(cookieParser());
 // RUTAS DE LA API
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/products', require('./src/routes/productRoutes'));
+app.use('/api/categories', require('./src/routes/categoryRoutes'));
 
 // COMPROBAR ESTADO DEL SERVIDOR
 app.get('/api/health', (req, res) => {
