@@ -12,6 +12,9 @@ const User = require('./src/models/User');
 
 const authRoutes = require('./src/routes/authRoutes');
 const userRoutes = require('./src/routes/userRoutes');
+const commerceRoutes = require('./src/routes/commerceRoutes');
+const Cart = require('./src/models/Cart');
+const Order = require('./src/models/Order');
 
 const app = express();
 const PORT = process.env.PORT || 3100;
@@ -29,6 +32,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/products', require('./src/routes/productRoutes'));
 app.use('/api/categories', require('./src/routes/categoryRoutes'));
+app.use('/api', commerceRoutes);
 
 // COMPROBAR ESTADO DEL SERVIDOR
 app.get('/api/health', (req, res) => {
@@ -76,6 +80,8 @@ const startServer = async () => {
     try {
         await connectDB();
         await User.init();
+        await Cart.init();
+        await Order.init();
 
         app.listen(PORT, () => {
             console.log(`Servidor Clothy en http://localhost:${PORT}`);
@@ -87,4 +93,6 @@ const startServer = async () => {
     }
 };
 
-startServer();
+if (require.main === module) startServer();
+module.exports = app;
+
