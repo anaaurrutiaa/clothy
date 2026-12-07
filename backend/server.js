@@ -17,6 +17,11 @@ const Cart = require('./src/models/Cart');
 const Order = require('./src/models/Order');
 
 const app = express();
+
+if (process.env.NODE_ENV === 'production') {
+    app.set('trust proxy', 1);
+}
+
 const PORT = process.env.PORT || 3100;
 
 // MIDDLEWARES
